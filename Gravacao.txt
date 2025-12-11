@@ -1,0 +1,84 @@
+// This sample code supports WebdriverIO client >=9.7.0
+// (npm i --save webdriverio)
+// Then paste this into a .js file and run with Node:
+// node <file>.js
+
+import {remote} from 'webdriverio';
+async function main () {
+  const caps = {
+  "platformName": "Android",
+  "appium:platformVersion": "16.0",
+  "appium:deviceName": "emulator5554",
+  "appium:deviceOrientation": "portrait",
+  "appium:appPackage": "com.saucelabs.mydemoapp.android",
+  "appium:appActivity": "com.saucelabs.mydemoapp.android.view.activities.SplashActivity",
+  "appium:automationName": "UiAutomator2",
+  "browserName": "",
+  "appium:ensureWebviewsHavePages": true,
+  "appium:nativeWebScreenshot": true,
+  "appium:newCommandTimeout": 3600,
+  "appium:connectHardwareKeyboard": true,
+  "webSocketUrl": true,
+  "unhandledPromptBehavior": "ignore"
+}
+  const driver = await remote({
+    protocol: "http",
+    hostname: "127.0.0.1",
+    port: 4723,
+    path: "/",
+    capabilities: caps
+  });
+  const el1 = await driver.$("-android uiautomator:new UiSelector().resourceId(\"com.saucelabs.mydemoapp.android:id/productIV\").instance(0)");
+  await el1.click();
+  const el2 = await driver.$("accessibility id:Displays selected product");
+  await el2.click();
+  const el3 = await driver.$("id:com.saucelabs.mydemoapp.android:id/priceTV");
+  await el3.click();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 18, y: 1909 })
+    .down({ button: 0 })
+    .move({ duration: 1000, x: 35, y: 904 })
+    .up({ button: 0 })
+    .perform();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 759, y: 1975 })
+    .down({ button: 0 })
+    .move({ duration: 1000, x: 764, y: 1975 })
+    .up({ button: 0 })
+    .perform();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 737, y: 1909 })
+    .down({ button: 0 })
+    .pause(50)
+    .up({ button: 0 })
+    .perform();
+  const el4 = await driver.$("xpath://android.widget.TextView[@resource-id=\"com.saucelabs.mydemoapp.android:id/priceTV\"]");
+  await el4.click();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 768, y: 1918 })
+    .down({ button: 0 })
+    .pause(50)
+    .up({ button: 0 })
+    .perform();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 101, y: 1764 })
+    .down({ button: 0 })
+    .move({ duration: 1000, x: 601, y: 1382 })
+    .up({ button: 0 })
+    .perform();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 825, y: 1615 })
+    .down({ button: 0 })
+    .move({ duration: 1000, x: 847, y: 965 })
+    .up({ button: 0 })
+    .perform();
+  await driver.action('pointer')
+    .move({ duration: 0, x: 619, y: 1926 })
+    .down({ button: 0 })
+    .move({ duration: 1000, x: 619, y: 1400 })
+    .up({ button: 0 })
+    .perform();
+  await driver.deleteSession();
+}
+
+main().catch(console.log);
